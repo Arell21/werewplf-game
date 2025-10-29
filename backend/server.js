@@ -132,7 +132,13 @@ app.get('/api/room/:id', (req,res) => {
   const room = data.rooms[req.params.id];
   if (!room) return res.status(404).json({ ok:false, error:'Room not found' });
   res.json({ ok:true, room });
+
+  const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
 });
 
-const PORT = process.env.PORT || 4000;
-app.listen(PORT, ()=>console.log('Server running on', PORT));
+});
+
+// const PORT = process.env.PORT || 4000;
+// app.listen(PORT, ()=>console.log('Server running on', PORT));
